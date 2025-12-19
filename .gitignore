@@ -1,0 +1,25 @@
+# Dependency directories
+node_modules/
+static/hello-world/node_modules/
+
+# Build outputs
+dist/
+static/hello-world/build/
+static/hello-world/out/
+
+# Forge specific
+.forge/
+manifest.bak.yml
+
+# Environment variables and secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE / System files
+.DS_Store
+.vscode/
+.idea/
+*.log

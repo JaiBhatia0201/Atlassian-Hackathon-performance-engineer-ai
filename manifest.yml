@@ -1,0 +1,32 @@
+modules:
+  jira:issuePanel:
+    - key: performance-engineer-hello-world-panel
+      resource: main
+      resolver:
+        function: resolver
+      viewportSize: medium
+      title: performance-engineer
+      icon: https://developer.atlassian.com/platform/forge/images/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: auto-radio-func
+      handler: index.autoRadioTrigger
+  trigger:
+    - key: performance-radio-trigger
+      function: auto-radio-func
+      events:
+        - avi:jira:updated:issue
+resources:
+  - key: main
+    path: static/hello-world/build
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/e685fe3c-f016-42c6-b70c-5b58fd087040
